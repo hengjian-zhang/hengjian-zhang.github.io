@@ -1,12 +1,13 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <title>Hengjian Zhang</title>
 
-<link rel="icon" type="image/x-icon" href="/favicon.ico?v=4">
-<link rel="shortcut icon" href="/favicon.ico?v=4">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=4">
+  <link rel="shortcut icon" href="/favicon.ico?v=4">
 
   <meta name="author" content="Hengjian Zhang">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,403 +15,386 @@
   <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/css/bootstrap.min.css">
 
   <style>
+
     body {
       font-family: "Palatino Linotype", Palatino, serif;
       font-size: 16px;
-      line-height: 1.5;
+      line-height: 1.6;
+      color: #333;
+      background-color: #fff;
     }
 
     h1, h2, h3, h4, h5, h6 {
-      font-weight: bold !important;
+      font-weight: bold;
     }
 
-    h2 {
-      white-space: nowrap;
+    a {
+      color: #337ab7;
     }
 
-    /* Restore the original introduction font size */
+    /* Main desktop layout */
+
+    .page-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 30%) minmax(0, 1fr);
+      column-gap: 60px;
+      align-items: start;
+
+      width: 88%;
+      max-width: 1300px;
+      margin: 70px auto;
+    }
+
+    /* Left column */
+
+    .profile {
+      text-align: center;
+    }
+
+    .profile img {
+      display: block;
+      width: 100%;
+      max-width: 360px;
+      height: auto;
+      margin: 0 auto 20px;
+    }
+
+    .profile h2 {
+      font-size: 30px;
+      margin: 20px 0 30px;
+    }
+
+    .profile h4 {
+      font-size: 17px;
+      line-height: 1.5;
+      margin: 5px 0;
+    }
+
+    .profile-email {
+      overflow-wrap: anywhere;
+    }
+
+    /* Right column */
+
+    .main-content {
+      min-width: 0;
+      text-align: left;
+    }
+
     .intro-text {
       font-family: "Palatino Linotype", Palatino, serif;
-      font-size: 16px !important;
-      font-weight: bold !important;
-      line-height: 1.5;
+      font-size: 16px;
+      font-weight: normal;
+      line-height: 1.6;
     }
 
-    table {
-      padding-left: 10%;
-      padding-right: 10%;
-      border-collapse: separate;
+    .intro-text p {
+      margin: 0 0 20px;
     }
 
-    td {
-      padding: 70px;
+    .main-content h3 {
+      font-size: 24px;
+      margin: 30px 0 15px;
     }
 
-    /* Tablet and mobile layout */
+    .main-content ol,
+    .main-content ul {
+      padding-left: 25px;
+      margin-bottom: 25px;
+    }
+
+    .main-content li {
+      margin-bottom: 12px;
+    }
+
+    .main-content li p {
+      margin: 0;
+    }
+
+    hr {
+      border: 0;
+      border-top: 1px solid #ddd;
+      margin: 30px 0;
+    }
+
+    /* Tablet layout */
+
+    @media (max-width: 1100px) {
+
+      .page-layout {
+        width: 92%;
+        column-gap: 35px;
+        margin: 45px auto;
+      }
+
+      .profile h2 {
+        font-size: 26px;
+      }
+
+      .profile h4 {
+        font-size: 16px;
+      }
+
+    }
+
+    /* Mobile layout */
+
     @media (max-width: 768px) {
+
       body {
         font-size: 15px;
       }
 
-      table {
-        display: none;
-      }
-
-      .mobile-layout {
+      .page-layout {
         display: block;
-        padding: 20px;
-      }
-
-      .mobile-profile {
-        text-align: center;
-        margin-bottom: 30px;
-      }
-
-      .mobile-profile img {
-        height: 200px;
         width: auto;
+        margin: 30px 20px;
+      }
+
+      .profile {
+        margin-bottom: 40px;
+      }
+
+      .profile img {
+        width: 100%;
+        max-width: 300px;
+        height: auto;
         margin-bottom: 15px;
       }
 
-      .mobile-content {
-        text-align: left;
+      .profile h2 {
+        font-size: 26px;
+        margin: 15px 0 20px;
       }
 
-      .mobile-content .intro-text {
-        text-align: justify;
-        font-size: 15px !important;
+      .profile h4 {
+        font-size: 16px;
       }
 
-      h2 {
-        font-size: 1.5em;
-        margin: 10px 0;
+      .intro-text {
+        font-size: 15px;
       }
 
-      h3 {
-        font-size: 1.3em;
+      .main-content h3 {
+        font-size: 21px;
         margin: 25px 0 15px;
-        border-bottom: 1px solid #ccc;
-        padding-bottom: 8px;
       }
 
-      h4 {
-        font-size: 1.1em;
-        margin: 10px 0;
+      .main-content ol,
+      .main-content ul {
+        padding-left: 22px;
       }
 
-      ol, ul {
-        padding-left: 20px;
-      }
-
-      li {
-        margin-bottom: 8px;
-      }
-    }
-
-    @media (min-width: 769px) {
-      .mobile-layout {
-        display: none;
-      }
     }
 
     /* Small mobile screens */
+
     @media (max-width: 480px) {
-      .mobile-layout {
-        padding: 15px;
-      }
 
       body {
         font-size: 14px;
       }
 
-      .mobile-profile img {
-        height: 160px;
+      .page-layout {
+        margin: 25px 18px;
       }
 
-      .mobile-content .intro-text {
-        font-size: 14px !important;
+      .profile img {
+        max-width: 260px;
       }
 
-      h2 {
-        font-size: 1.4em;
+      .profile h2 {
+        font-size: 24px;
       }
 
-      h3 {
-        font-size: 1.2em;
+      .profile h4 {
+        font-size: 15px;
       }
 
-      h4 {
-        font-size: 1.05em;
+      .intro-text {
+        font-size: 14px;
       }
+
+      .main-content h3 {
+        font-size: 20px;
+      }
+
     }
+
   </style>
+
 </head>
 
 <body>
 
-<!-- Desktop Layout -->
-<div>
-  <table>
-    <tr>
-      <td>
-        <div align="center">
-          <img src="img/avatar.jpg"
-               height="240"
-               class="rounded-corners"
-               alt="Hengjian Zhang">
+  <div class="page-layout">
 
-          <h2>Hengjian Zhang</h2>
-          <br>
+    <!-- Left column: Profile -->
 
-          <h4>PhD in Financial Mathematics</h4>
-          <h4>Mathematics, LSE</h4>
-          <h4>H.Zhang93@lse.ac.uk</h4>
-          <br>
-        </div>
-      </td>
+    <aside class="profile">
 
-      <td>
-        <div align="justify">
+      <img src="img/avatar.jpg" alt="Hengjian Zhang">
 
-          <h4 class="intro-text">
-            Hello there! I obtained my PhD in Financial Mathematics from
-            the Department of Mathematics,
-            <a href="https://www.lse.ac.uk/" target="_blank">
-              London School of Economics and Political Science
-            </a>.
-            I'm very lucky to be supervised by Professor
-            <a href="https://www.lse.ac.uk/Mathematics/People/Mihail-Zervos" target="_blank">
-              Mihail Zervos
-            </a>.
+      <h2>Hengjian Zhang</h2>
 
-            <br><br>
+      <h4>PhD (Viva Passed)</h4>
 
-            I am currently visiting the
-            <a href="https://www.oxford-man.ox.ac.uk/" target="_blank">
-              Oxford-Man Institute of Quantitative Finance
-            </a>
-            at the University of Oxford, where I am very fortunate
-            to be hosted by
-            <a href="https://leandro-sbetancourt.github.io/" target="_blank">
-              Leandro Sánchez-Betancourt
-            </a>.
+      <h4>Mathematics, LSE</h4>
 
-            <br><br>
+      <h4 class="profile-email">
+        H.Zhang93@lse.ac.uk
+      </h4>
 
-            My research interests lie in stochastic control,
-            reinforcement learning and mathematical finance.
-            I have worked on singular stochastic control problems
-            where the parameters of the state process are known.
-            Currently, I am working on continuous-time reinforcement
-            learning, where these state parameters are unknown.
-
-            <br><br>
-
-            If you are also interested in reinforcement learning
-            and stochastic control, I would be delighted to discuss
-            ideas and explore potential collaborations.
-            Please feel free to get in touch.
-
-            <br><br><br><br>
-          </h4>
-
-          <hr/>
-
-          <h3>Working papers</h3>
-          <ol>
-            <li>
-              <p>
-                Mihail Zervos, Hengjian Zhang,
-                <i>"Long-run portfolio optimisation in the presence of proportional transaction costs: equivalent risk-sensitive and robust formulations"</i>.
-                Planned for submission to
-                <i>Finance and Stochastics</i> shortly.
-              </p>
-            </li>
-
-            <li>
-              <p>
-                Mihail Zervos, Hengjian Zhang,
-                <i>"Tracking a Target Moving Randomly on a Line"</i>.
-                Planned for submission to
-                <i>Applied Mathematics &amp; Optimization</i>
-                in the near future.
-              </p>
-            </li>
-
-            <li>
-              <p>
-                Mihail Zervos, Hengjian Zhang,
-                <i>"Entropy Regularised Randomised Singular Control and Reinforcement Learning"</i>.
-                Ongoing.
-              </p>
-            </li>
-
-            <li>
-              <p>
-                Philippe Bergault, Leandro Sánchez-Betancourt,
-                Hengjian Zhang,
-                <i>"Automated Market Maker Portfolio Management with External Hedging"</i>.
-                Ongoing.
-              </p>
-            </li>
-          </ol>
-
-          <h3>Teaching</h3>
-          <ul>
-            <li>
-              <p>Autumn 2024 : MA213 Operation Research</p>
-            </li>
-            <li>
-              <p>Autumn 2023 : MA107 Quantitative Methods (Mathematics)</p>
-            </li>
-            <li>
-              <p>Winter 2023 : ST107 Quantitative Methods (Statistics)</p>
-            </li>
-          </ul>
-
-          <hr/>
-
-          <h3>Conferences</h3>
-          <ul>
-            <li>
-              <p>22nd Winter school on Mathematical Finance, Netherlands, 2025</p>
-            </li>
-            <li>
-              <p>London Mathematical Finance PhD Day, United Kingdom, 2025</p>
-            </li>
-            <li>
-              <p>Applied Mathematics Postgraduate Conference, United Kingdom, 2024</p>
-            </li>
-          </ul>
-
-        </div>
-      </td>
-    </tr>
-  </table>
-</div>
+    </aside>
 
 
-<!-- Mobile Layout -->
-<div class="mobile-layout">
+    <!-- Right column: Academic information -->
 
-  <div class="mobile-profile">
-    <img src="img/avatar.jpg" alt="Hengjian Zhang">
+    <main class="main-content">
 
-    <h2>Hengjian Zhang</h2>
-    <h4>PhD in Financial Mathematics</h4>
-    <h4>Mathematics, LSE</h4>
-    <h4>H.Zhang93@lse.ac.uk</h4>
-  </div>
+      <!-- Introduction -->
 
-  <div class="mobile-content">
+      <div class="intro-text">
 
-    <h4 class="intro-text">
-      Hello there! I obtained my PhD in Financial Mathematics from
-      the Department of Mathematics,
-      <a href="https://www.lse.ac.uk/" target="_blank">
-        London School of Economics and Political Science
-      </a>,
-      advised by Professor
-      <a href="https://www.lse.ac.uk/Mathematics/People/Mihail-Zervos" target="_blank">
-        Mihail Zervos
-      </a>.
-
-      <br><br>
-
-      I am currently visiting the
-      <a href="https://www.oxford-man.ox.ac.uk/" target="_blank">
-        Oxford-Man Institute of Quantitative Finance
-      </a>
-      at the University of Oxford, where I am very fortunate
-      to be hosted by
-      <a href="https://leandro-sbetancourt.github.io/" target="_blank">
-        Leandro Sánchez-Betancourt
-      </a>.
-
-      <br><br>
-
-      My research interests lie in stochastic control,
-      reinforcement learning and mathematical finance.
-      I have worked on singular stochastic control problems
-      where the parameters of the state process are known.
-      Currently, I am working on continuous-time reinforcement
-      learning, where these state parameters are unknown.
-
-      <br><br>
-
-      If you are also interested in reinforcement learning
-      and stochastic control, I would be delighted to discuss
-      ideas and explore potential collaborations.
-      Please feel free to get in touch.
-    </h4>
-
-    <h3>Working papers</h3>
-    <ol>
-      <li>
         <p>
-          Mihail Zervos, Hengjian Zhang,
-          <i>"Long-run portfolio optimisation in the presence of proportional transaction costs: equivalent risk-sensitive and robust formulations"</i>.
-          Planned for submission to
-          <i>Finance and Stochastics</i> shortly.
+          Hello there! I recently passed my PhD viva in Financial Mathematics
+          at the Department of Mathematics,
+          <a href="https://www.lse.ac.uk/" target="_blank" rel="noopener noreferrer">London School of Economics and Political Science</a>,
+          where I was very fortunate to be supervised by Professor
+          <a href="https://www.lse.ac.uk/Mathematics/People/Mihail-Zervos" target="_blank" rel="noopener noreferrer">Mihail Zervos</a>.
         </p>
-      </li>
 
-      <li>
         <p>
-          Mihail Zervos, Hengjian Zhang,
-          <i>"Tracking a Target Moving Randomly on a Line"</i>.
-          Planned for submission to
-          <i>Applied Mathematics &amp; Optimization</i>
-          in the near future.
+          I am currently visiting the
+          <a href="https://www.oxford-man.ox.ac.uk/" target="_blank" rel="noopener noreferrer">Oxford-Man Institute of Quantitative Finance</a>
+          at the University of Oxford, where I am very fortunate
+          to be hosted by
+          <a href="https://leandro-sbetancourt.github.io/" target="_blank" rel="noopener noreferrer">Leandro Sánchez-Betancourt</a>.
         </p>
-      </li>
 
-      <li>
         <p>
-          Mihail Zervos, Hengjian Zhang,
-          <i>"Entropy Regularised Randomised Singular Control and Reinforcement Learning"</i>.
-          Ongoing.
+          My research interests lie in stochastic control,
+          reinforcement learning and mathematical finance.
+          I have worked on singular stochastic control problems
+          where the parameters of the state process are known.
+          Currently, I am working on continuous-time reinforcement
+          learning, where these state parameters are unknown.
         </p>
-      </li>
 
-      <li>
         <p>
-          Philippe Bergault, Leandro Sánchez-Betancourt,
-          Hengjian Zhang,
-          <i>"Automated Market Maker Portfolio Management with External Hedging"</i>.
-          Ongoing.
+          If you are also interested in reinforcement learning
+          and stochastic control, I would be delighted to discuss
+          ideas and explore potential collaborations.
+          Please feel free to get in touch.
         </p>
-      </li>
-    </ol>
 
-    <h3>Teaching</h3>
-    <ul>
-      <li>
-        <p>Autumn 2024 : MA213 Operation Research</p>
-      </li>
-      <li>
-        <p>Autumn 2023 : MA107 Quantitative Methods (Mathematics)</p>
-      </li>
-      <li>
-        <p>Winter 2023 : ST107 Quantitative Methods (Statistics)</p>
-      </li>
-    </ul>
+      </div>
 
-    <h3>Conferences</h3>
-    <ul>
-      <li>
-        <p>22nd Winter school on Mathematical Finance, Netherlands, 2025</p>
-      </li>
-      <li>
-        <p>London Mathematical Finance PhD Day, United Kingdom, 2025</p>
-      </li>
-      <li>
-        <p>Applied Mathematics Postgraduate Conference, United Kingdom, 2024</p>
-      </li>
-    </ul>
+      <hr>
+
+      <!-- Working papers -->
+
+      <section>
+
+        <h3>Working papers</h3>
+
+        <ol>
+
+          <li>
+            <p>
+              Mihail Zervos, Hengjian Zhang,
+              <i>"Long-run portfolio optimisation in the presence of proportional transaction costs: equivalent risk-sensitive and robust formulations"</i>.
+              Planned for submission to
+              <i>Finance and Stochastics</i> shortly.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Mihail Zervos, Hengjian Zhang,
+              <i>"Tracking a Target Moving Randomly on a Line"</i>.
+              Planned for submission to
+              <i>Applied Mathematics &amp; Optimization</i>
+              in the near future.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Mihail Zervos, Hengjian Zhang,
+              <i>"Entropy Regularised Randomised Singular Control and Reinforcement Learning"</i>.
+              Ongoing.
+            </p>
+          </li>
+
+          <li>
+            <p>
+              Philippe Bergault, Leandro Sánchez-Betancourt,
+              Hengjian Zhang,
+              <i>"Automated Market Maker Portfolio Management with External Hedging"</i>.
+              Ongoing.
+            </p>
+          </li>
+
+        </ol>
+
+      </section>
+
+
+      <!-- Teaching -->
+
+      <section>
+
+        <h3>Teaching</h3>
+
+        <ul>
+
+          <li>
+            <p>Autumn 2024: MA213 Operation Research</p>
+          </li>
+
+          <li>
+            <p>Autumn 2023: MA107 Quantitative Methods (Mathematics)</p>
+          </li>
+
+          <li>
+            <p>Winter 2023: ST107 Quantitative Methods (Statistics)</p>
+          </li>
+
+        </ul>
+
+      </section>
+
+      <hr>
+
+      <!-- Conferences -->
+
+      <section>
+
+        <h3>Conferences</h3>
+
+        <ul>
+
+          <li>
+            <p>22nd Winter school on Mathematical Finance, Netherlands, 2025</p>
+          </li>
+
+          <li>
+            <p>London Mathematical Finance PhD Day, United Kingdom, 2025</p>
+          </li>
+
+          <li>
+            <p>Applied Mathematics Postgraduate Conference, United Kingdom, 2024</p>
+          </li>
+
+        </ul>
+
+      </section>
+
+    </main>
 
   </div>
-</div>
 
 </body>
+
 </html>
